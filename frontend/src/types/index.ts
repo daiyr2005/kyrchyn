@@ -66,6 +66,7 @@ export interface PropertyListItem {
   total_floors: number
   condition: Condition
   seller: number
+  image?: string
   property_img?: PropertyImage[]
 }
 

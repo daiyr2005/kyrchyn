@@ -14,6 +14,16 @@ export default function CatalogPage() {
   const [hasPrevious, setHasPrevious] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [search, setSearch] = useState("");
+
+  const handleSearch = () => {
+  setFilters((prev) => ({
+    ...prev,
+    search: search || undefined,
+    page: 1,
+  }));
+};
+
 
   useEffect(() => {
     let cancelled = false
@@ -43,11 +53,27 @@ export default function CatalogPage() {
   return (
     <div className="catalog">
       <div className="catalog__hero">
-        <p className="eyebrow">Кырчын · каталог</p>
+        <p className="eyebrow">Кочмон · каталог</p>
         <h1>Недвижимость по всему Кыргызстану</h1>
         <p className="catalog__subtitle">
           {count > 0 ? `Найдено объектов: ${count}` : 'Квартиры, дома, участки и коммерческие помещения'}
         </p>
+
+        <div className='search'
+  onSubmit={(e) => {
+    e.preventDefault();
+    handleSearch();
+  }}
+>
+  <input
+    type="text"
+    placeholder="Например, «уютная квартира»"
+    value={search}
+    onChange={(e) => setSearch(e.target.value)}
+  />
+
+  <button type="submit" className='but'>Поиск</button>
+</div>
       </div>
 
       <div className="catalog__layout">

@@ -13,36 +13,92 @@ export default function PropertyFilters({ value, onChange }: Props) {
   const [regions, setRegions] = useState<Region[]>([])
   const [cities, setCities] = useState<City[]>([])
 
+  // Local draft — edits here don't touch the parent's filters until
+  // the person clicks "Применить фильтры".
+  const [draft, setDraft] = useState<Filters>(value)
+
+  // Whether the whole filters section is expanded.
+  // Closed by default — only the toggle button shows until the user clicks it.
+  const [isOpen, setIsOpen] = useState(false)
+
+  // Keep the draft in sync if the parent resets/changes filters externally.
+  useEffect(() => {
+    setDraft(value)
+  }, [value])
+
   useEffect(() => {
     fetchRegions().then(setRegions).catch(() => setRegions([]))
   }, [])
 
   useEffect(() => {
-    fetchCities(value.region).then(setCities).catch(() => setCities([]))
-  }, [value.region])
+    fetchCities(draft.region).then(setCities).catch(() => setCities([]))
+  }, [draft.region])
 
   function set<K extends keyof Filters>(key: K, val: Filters[K]) {
-    onChange({ ...value, [key]: val, page: 1 })
+    setDraft((prev) => ({ ...prev, [key]: val }))
+  }
+
+  function applyFilters() {
+    onChange({ ...draft, page: 1 })
+  }
+
+  function resetFilters() {
+    const reset: Filters = { page: 1 }
+    setDraft(reset)
+    onChange(reset)
   }
 
   return (
     <aside className="filters">
-      <h2 className="filters__title">Поиск</h2>
+      {!isOpen && (
+        <button
+          type="button"
+          className="btn btn--primary btn--full"
+          onClick={() => setIsOpen(true)}
+        >
+         фильтры
+        </button>
+      )}
 
-      <label className="field">
-        <span>Название</span>
-        <input
-          type="text"
-          placeholder="Например, «уютная квартира»"
-          value={value.search ?? ''}
-          onChange={(e) => set('search', e.target.value || undefined)}
-        />
-      </label>
+      {isOpen && (
+        <div className="filters__body">
+      <button
+        type="button"
+        className="filters__toggle"
+        onClick={() => setIsOpen(false)}
+        aria-expanded={isOpen}
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          width: '100%',
+          background: 'none',
+          border: 'none',
+          cursor: 'pointer',
+          padding: 0,
+          marginBottom: '1rem',
+        }}
+      >
+        <h2 className="filters__title">Поиск</h2>
+        <span
+          className="filters__chevron filters__chevron--open"
+          aria-hidden="true"
+          style={{
+            transition: 'transform 0.2s ease',
+            transform: 'rotate(180deg)',
+            fontSize: '1.1em',
+          }}
+        >
+          ▾
+        </span>
+      </button>
+
+      
 
       <label className="field">
         <span>Тип недвижимости</span>
         <select
-          value={value.property_type ?? ''}
+          value={draft.property_type ?? ''}
           onChange={(e) => set('property_type', e.target.value || undefined)}
         >
           <option value="">Любой</option>
@@ -57,10 +113,10 @@ export default function PropertyFilters({ value, onChange }: Props) {
       <label className="field">
         <span>Регион</span>
         <select
-          value={value.region ?? ''}
+          value={draft.region ?? ''}
           onChange={(e) => {
             const region = e.target.value ? Number(e.target.value) : undefined
-            onChange({ ...value, region, city: undefined, page: 1 })
+            setDraft((prev) => ({ ...prev, region, city: undefined }))
           }}
         >
           <option value="">Все регионы</option>
@@ -75,7 +131,7 @@ export default function PropertyFilters({ value, onChange }: Props) {
       <label className="field">
         <span>Город</span>
         <select
-          value={value.city ?? ''}
+          value={draft.city ?? ''}
           onChange={(e) => set('city', e.target.value ? Number(e.target.value) : undefined)}
           disabled={!cities.length}
         >
@@ -91,7 +147,7 @@ export default function PropertyFilters({ value, onChange }: Props) {
       <label className="field">
         <span>Состояние</span>
         <select
-          value={value.condition ?? ''}
+          value={draft.condition ?? ''}
           onChange={(e) => set('condition', e.target.value || undefined)}
         >
           <option value="">Любое</option>
@@ -110,14 +166,14 @@ export default function PropertyFilters({ value, onChange }: Props) {
             type="number"
             placeholder="От"
             min={0}
-            value={value.min_price ?? ''}
+            value={draft.min_price ?? ''}
             onChange={(e) => set('min_price', e.target.value ? Number(e.target.value) : undefined)}
           />
           <input
             type="number"
             placeholder="До"
             min={0}
-            value={value.max_price ?? ''}
+            value={draft.max_price ?? ''}
             onChange={(e) => set('max_price', e.target.value ? Number(e.target.value) : undefined)}
           />
         </div>
@@ -126,7 +182,7 @@ export default function PropertyFilters({ value, onChange }: Props) {
       <label className="field">
         <span>Сортировка</span>
         <select
-          value={value.ordering ?? ''}
+          value={draft.ordering ?? ''}
           onChange={(e) => set('ordering', (e.target.value || undefined) as Filters['ordering'])}
         >
           <option value="">По умолчанию</option>
@@ -135,13 +191,15 @@ export default function PropertyFilters({ value, onChange }: Props) {
         </select>
       </label>
 
-      <button
-        type="button"
-        className="btn btn--ghost btn--full"
-        onClick={() => onChange({ page: 1 })}
-      >
+      <button type="button" className="btn btn--primary btn--full" onClick={applyFilters}>
+        Применить фильтры
+      </button>
+
+      <button type="button" className="btn btn--ghost btn--full" onClick={resetFilters}>
         Сбросить фильтры
       </button>
+        </div>
+      )}
     </aside>
   )
 }

@@ -15,7 +15,7 @@ export default function Navbar() {
       <div className="navbar__inner">
         <NavLink to="/" className="navbar__brand">
           <span className="navbar__brand-mark" aria-hidden="true" />
-          Кырчын
+          Кочмон
         </NavLink>
 
         <nav className="navbar__links">
@@ -23,6 +23,28 @@ export default function Navbar() {
             Каталог
           </NavLink>
         </nav>
+
+        <nav className="navbar__link">
+          <NavLink to="/" end className={({ isActive }) => (isActive ? 'is-active' : '')}>
+            Новый
+          </NavLink>
+        </nav>
+
+        <nav className="navbar__linke">
+          <NavLink to="/" end className={({ isActive }) => (isActive ? 'is-active' : '')}>
+            Свабодный
+          </NavLink>
+        </nav>
+
+        <nav className="navbar__linkes">
+          <NavLink to="/" end className={({ isActive }) => (isActive ? 'is-active' : '')}>
+            Брон
+          </NavLink>
+        </nav>
+
+
+
+
 
         <div className="navbar__actions">
           {isAuthenticated ? (

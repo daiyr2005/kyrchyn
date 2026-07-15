@@ -17,6 +17,8 @@ function resolveImage(url?: string): string | undefined {
 export default function PropertyCard({ property }: { property: PropertyListItem }) {
   const cover = resolveImage(property.image)
 
+  console.log(cover)
+
   return (
     <Link to={`/property/${property.id}`} className="property-card">
       <div className="property-card__media">

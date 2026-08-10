@@ -1,13 +1,10 @@
 import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios'
 import type { AuthTokens } from '../types'
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://13.53.41.8'
-const LOCALE = import.meta.env.VITE_API_LOCALE || 'ru'
+const cleanApiUrl = (import.meta.env.VITE_API_URL || 'https://kochmon.com.kg').replace(/\/+$/, '')
+const LOCALE = (import.meta.env.VITE_API_LOCALE || 'ru').replace(/^\/+|\/+$/g, '')
 
-// house_app.urls is mounted inside i18n_patterns in the project urls.py,
-// so every endpoint (except /media/ and /static/) sits behind a locale
-// prefix, e.g. http://host/ru/property/
-export const BASE_URL = `${API_URL}/${LOCALE}`
+export const BASE_URL = `${cleanApiUrl}/${LOCALE}`
 
 const ACCESS_KEY = 'kg_realty_access'
 const REFRESH_KEY = 'kg_realty_refresh'
@@ -43,8 +40,6 @@ async function refreshAccessToken(): Promise<string | null> {
   const refresh = tokenStore.getRefresh()
   if (!refresh) return null
   try {
-    // api/token/refresh/ is also declared inside i18n_patterns in the
-    // project urls.py, so it needs the locale prefix too.
     const { data } = await axios.post<{ access: string }>(
       `${BASE_URL}/api/token/refresh/`,
       { refresh },

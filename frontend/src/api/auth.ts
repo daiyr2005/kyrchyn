@@ -2,13 +2,13 @@ import { apiClient, tokenStore } from './client'
 import type { AuthTokens, LoginPayload, RegisterPayload, UserProfile } from '../types'
 
 export async function login(payload: LoginPayload): Promise<AuthTokens> {
-  const { data } = await apiClient.post<AuthTokens>('/login/', payload)
+  const { data } = await apiClient.post<AuthTokens>('login/', payload)
   tokenStore.set(data)
   return data
 }
 
 export async function register(payload: RegisterPayload): Promise<UserProfile> {
-  const { data } = await apiClient.post<UserProfile>('/register/', payload)
+  const { data } = await apiClient.post<UserProfile>('register/', payload)
   return data
 }
 

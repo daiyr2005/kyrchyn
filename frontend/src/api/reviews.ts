@@ -8,13 +8,13 @@ import type { Paginated, Review } from '../types'
 // view classes in house_app/views.py so 'review/' lists and 'review/<pk>/'
 // retrieves a single review.
 export async function fetchReviews(sellerId?: number): Promise<Review[]> {
-  const { data } = await apiClient.get<Paginated<Review> | Review[]>('review/', {
+  const { data } = await apiClient.get<Paginated<Review> | Review[]>('/review/', {
     params: sellerId ? { seller: sellerId } : undefined,
   })
   return Array.isArray(data) ? data : data.results
 }
 
 export async function fetchReview(id: number | string): Promise<Review> {
-  const { data } = await apiClient.get<Review>(`review/${id}/`)
+  const { data } = await apiClient.get<Review>(`/review/${id}/`)
   return data
 }

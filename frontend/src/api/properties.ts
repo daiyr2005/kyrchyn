@@ -23,13 +23,13 @@ export interface PropertyFilters {
 export async function fetchProperties(
   filters: PropertyFilters = {},
 ): Promise<Paginated<PropertyListItem>> {
-  const { data } = await apiClient.get<Paginated<PropertyListItem>>('property/', {
+  const { data } = await apiClient.get<Paginated<PropertyListItem>>('/property/', {
     params: filters,
   })
   return data
 }
 
 export async function fetchProperty(id: number | string): Promise<PropertyDetail> {
-  const { data } = await apiClient.get<PropertyDetail>(`property/${id}/`)
+  const { data } = await apiClient.get<PropertyDetail>(`/property/${id}/`)
   return data
 }

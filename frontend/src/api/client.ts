@@ -1,7 +1,7 @@
 import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios'
 import type { AuthTokens } from '../types'
 
-const cleanApiUrl = (import.meta.env.VITE_API_URL || 'https://kochmon.com.kg').replace(/\/+$/, '')
+const cleanApiUrl = (import.meta.env.VITE_API_URL || 'https://kochmon.com.kg/api').replace(/\/+$/, '')
 const LOCALE = (import.meta.env.VITE_API_LOCALE || 'ru').replace(/^\/+|\/+$/g, '')
 
 export const BASE_URL = `${cleanApiUrl}/${LOCALE}`

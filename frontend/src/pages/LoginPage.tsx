@@ -30,7 +30,7 @@ export default function LoginPage() {
   return (
     <div className="auth-page">
       <form className="auth-form" onSubmit={handleSubmit}>
-        <p className="eyebrow">Кырчын</p>
+        <p className="eyebrow">Kochmon</p>
         <h1>Вход</h1>
 
         <label className="field">

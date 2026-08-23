@@ -53,7 +53,7 @@ export default function CatalogPage() {
   return (
     <div className="catalog">
       <div className="catalog__hero">
-        <p className="eyebrow">Кочмон · каталог</p>
+        <p className="eyebrow">Kochmon · каталог</p>
         <h1>Недвижимость по всему Кыргызстану</h1>
         <p className="catalog__subtitle">
           {count > 0 ? `Найдено объектов: ${count}` : 'Квартиры, дома, участки и коммерческие помещения'}

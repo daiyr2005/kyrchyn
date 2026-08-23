@@ -17,3 +17,12 @@ createRoot(document.getElementById('root')!).render(
     </BrowserRouter>
   </StrictMode>,
 )
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {
+      // PWA install still works without SW registration succeeding;
+      // fail silently so a broken SW never blocks the app.
+    })
+  })
+}

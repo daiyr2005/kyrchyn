@@ -14,8 +14,8 @@ export default function Navbar() {
     <header className="navbar">
       <div className="navbar__inner">
         <NavLink to="/" className="navbar__brand">
-          <span className="navbar__brand-mark" aria-hidden="true" />
-          Кочмон
+          <img src="/yurt-emblem.svg" alt="" className="navbar__brand-mark" aria-hidden="true" />
+          Kochmon
         </NavLink>
 
         <nav className="navbar__links">

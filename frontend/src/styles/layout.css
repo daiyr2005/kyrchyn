@@ -38,11 +38,10 @@
 }
 
 .navbar__brand-mark {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   border-radius: 6px;
-  background: var(--accent-gold);
-  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+  display: block;
 }
 
 .navbar__links {

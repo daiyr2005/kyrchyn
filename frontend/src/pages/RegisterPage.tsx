@@ -1,10 +1,12 @@
 import { FormEvent, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { register } from '../api/auth'
+import { useAuth } from '../context/AuthContext'
 import type { Role } from '../types'
 
 export default function RegisterPage() {
   const navigate = useNavigate()
+  const { login } = useAuth()
   const [form, setForm] = useState({
     username: '',
     email: '',
@@ -27,7 +29,10 @@ export default function RegisterPage() {
     setIsSubmitting(true)
     try {
       await register(form)
-      navigate('/login')
+      // Log the person in right away so the navbar switches to the
+      // authenticated state (profile / выйти) without a second manual step.
+      await login({ username: form.username, password: form.password })
+      navigate('/')
     } catch {
       setError('Не удалось зарегистрироваться. Проверьте введённые данные.')
     } finally {

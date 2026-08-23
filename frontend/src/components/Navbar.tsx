@@ -1,9 +1,18 @@
+import { useState } from 'react'
 import { NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+
+const NAV_ITEMS = [
+  { to: '/', label: 'Каталог' },
+  { to: '/?condition=new', label: 'Новый' },
+  { to: '/', label: 'Свободный' },
+  { to: '/', label: 'Брон' },
+]
 
 export default function Navbar() {
   const { isAuthenticated, user, logout } = useAuth()
   const navigate = useNavigate()
+  const [menuOpen, setMenuOpen] = useState(false)
 
   async function handleLogout() {
     await logout()
@@ -18,32 +27,31 @@ export default function Navbar() {
           Kochmon
         </NavLink>
 
-        <nav className="navbar__links">
-          <NavLink to="/" end className={({ isActive }) => (isActive ? 'is-active' : '')}>
-            Каталог
-          </NavLink>
+        <button
+          type="button"
+          className="navbar__burger"
+          aria-label="Открыть меню"
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+
+        <nav className={`navbar__links${menuOpen ? ' is-open' : ''}`}>
+          {NAV_ITEMS.map((item) => (
+            <NavLink
+              key={item.label}
+              to={item.to}
+              end
+              className={({ isActive }) => (isActive ? 'is-active' : '')}
+              onClick={() => setMenuOpen(false)}
+            >
+              {item.label}
+            </NavLink>
+          ))}
         </nav>
-
-        <nav className="navbar__link">
-          <NavLink to="/" end className={({ isActive }) => (isActive ? 'is-active' : '')}>
-            Новый
-          </NavLink>
-        </nav>
-
-        <nav className="navbar__linke">
-          <NavLink to="/" end className={({ isActive }) => (isActive ? 'is-active' : '')}>
-            Свабодный
-          </NavLink>
-        </nav>
-
-        <nav className="navbar__linkes">
-          <NavLink to="/" end className={({ isActive }) => (isActive ? 'is-active' : '')}>
-            Брон
-          </NavLink>
-        </nav>
-
-
-
 
 
         <div className="navbar__actions">

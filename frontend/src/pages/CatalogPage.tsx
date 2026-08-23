@@ -1,13 +1,20 @@
 import { useEffect, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { fetchProperties, PropertyFilters as Filters } from '../api/properties'
-import type { PropertyListItem } from '../types'
+import type { PropertyListItem, Condition } from '../types'
 import PropertyCard from '../components/PropertyCard'
 import PropertyFilters from '../components/PropertyFilters'
 import Pagination from '../components/Pagination'
 import Loader from '../components/Loader'
 
 export default function CatalogPage() {
-  const [filters, setFilters] = useState<Filters>({ page: 1 })
+  const [searchParams] = useSearchParams()
+  const conditionParam = searchParams.get('condition') as Condition | null
+
+  const [filters, setFilters] = useState<Filters>({
+    page: 1,
+    condition: conditionParam ?? undefined,
+  })
   const [results, setResults] = useState<PropertyListItem[]>([])
   const [count, setCount] = useState(0)
   const [hasNext, setHasNext] = useState(false)
@@ -23,6 +30,12 @@ export default function CatalogPage() {
     page: 1,
   }));
 };
+
+  // Nav links like "Новый" (/?condition=new) update the URL — pick up
+  // condition changes coming from there and re-apply them to the filters.
+  useEffect(() => {
+    setFilters((prev) => ({ ...prev, condition: conditionParam ?? undefined, page: 1 }))
+  }, [conditionParam])
 
 
   useEffect(() => {
